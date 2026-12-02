@@ -21,17 +21,19 @@ export default function ContactForm() {
       email: formData.get("email"),
       service: formData.get("service"),
       message: formData.get("message"),
+      website: formData.get("website"), // honeypot
     };
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/contact.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
 
       if (!res.ok) {
-        throw new Error("Failed to send message. Please try again later.");
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.error || "Failed to send message. Please try again later.");
       }
 
       setStatus("success");
@@ -45,6 +47,11 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      {/* Honeypot: hidden from people, bots fill it and get silently dropped */}
+      <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid sm:grid-cols-2 gap-8">
         <div className="space-y-2 relative group">
           <label htmlFor="name" className="text-[11px] font-mono uppercase tracking-[0.2em] text-mute font-bold transition-colors group-focus-within:text-ink">

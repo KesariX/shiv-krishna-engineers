@@ -18,19 +18,22 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ### 3. Build for Production
 ```bash
 npm run build
-npm start
 ```
+This is a **static site**. The build writes plain HTML/CSS/JS to `out/`; no Node.js server is needed in production.
+The contact form posts to `public/contact.php`, which emails each enquiry using PHP `mail()`.
 
-## 🌐 Deploy to Vercel
+## 🌐 Deploy to Hostinger (static)
 
-The easiest way to deploy this Next.js app is using the [Vercel Platform](https://vercel.com/new).
+Every push to `main` runs `.github/workflows/deploy-static.yml`, which builds the site and force-pushes
+the contents of `out/` to the **`hostinger`** branch. Hostinger pulls that branch straight into `public_html`.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FHarsh-Prajapati2%2Fshiv-krishna-engineers)
+One-time setup in hPanel:
+1. **Websites → Git**: repository `https://github.com/KesariX/shiv-krishna-engineers.git`, branch `hostinger`, install path empty (`public_html`).
+2. Turn on **Auto deployment** and add the webhook URL Hostinger shows to the GitHub repo (Settings → Webhooks).
+3. **Emails**: create the mailbox `noreply@shivkrishnaengineers.in` (used as the sender in `public/contact.php`).
+4. **Security → SSL**: install the free certificate, then uncomment the *Force HTTPS* block in `public/.htaccess`.
 
-1. Connect your GitHub account on [vercel.com](https://vercel.com).
-2. Click **Add New Project** and select `shiv-krishna-engineers`.
-3. Vercel automatically detects Next.js framework preset and builds the app.
-4. Click **Deploy**. Any future commits to `main` will automatically trigger a new deployment.
+Manual alternative: run `npm run build` and upload the contents of `out/` (including the hidden `.htaccess`) to `public_html` with File Manager.
 
 ## 📝 How to Edit Content
 

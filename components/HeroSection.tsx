@@ -75,12 +75,12 @@ export default function HeroSection() {
           loop
           playsInline
           autoPlay
-          preload="auto"
+          preload="metadata"
           poster="/images/hero-poster.jpg"
           className="w-full h-full object-cover"
         >
-          <source media="(max-width: 768px)" src="/videos/shiv%20krishna%20engineer-hero%20section.mp4" type="video/mp4" />
-          <source src="/videos/shiv%20krishna%20engineer-hero%20section.mp4" type="video/mp4" />
+          <source media="(max-width: 768px)" src="/videos/hero-540.mp4" type="video/mp4" />
+          <source src="/videos/hero-1080.mp4" type="video/mp4" />
         </video>
 
         {/* Lighter Left-to-Right Gradient Overlay */}

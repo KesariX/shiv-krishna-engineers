@@ -8,7 +8,7 @@ export const siteConfig = {
   tagline: "Engineering that keeps industry running.",
   description:
     "Supply, erection, commissioning and maintenance for pharmaceuticals, chemicals, petrochemicals, power and cement plants.",
-  url: "https://www.shivkrishnaengineers.com",
+  url: "https://shivkrishnaengineers.in",
   email: "shivkrishnaengineers@gmail.com",
   // TODO: Confirm proprietor mobile number (9508084532 or 9408084532)
   phone: "9408084532",

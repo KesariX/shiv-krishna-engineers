@@ -5,7 +5,7 @@
 export const images = {
   // Hero
   heroPoster: "/images/hero-poster.jpg",
-  heroVideo: "/videos/shiv-krishna-engineer-hero-section.mp4",
+  heroVideo: "/videos/hero-1080.mp4",
 
   // About / General
   aboutTeam: "/images/about-team.jpg",
