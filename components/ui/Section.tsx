@@ -12,8 +12,8 @@ export function Section({ children, className, id, alt }: SectionProps) {
     <section
       id={id}
       className={cn(
-        "py-20 lg:py-28",
-        alt ? "bg-[#f5f5f5]" : "bg-white",
+        "py-24 lg:py-32",
+        alt ? "bg-soft-cloud" : "bg-bg",
         className
       )}
     >
@@ -44,10 +44,11 @@ export function Eyebrow({ children, className }: EyebrowProps) {
   return (
     <p
       className={cn(
-        "font-mono text-[11px] uppercase tracking-[0.2em] text-[#707072] font-bold mb-3",
+        "inline-flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-mute font-medium mb-5",
         className
       )}
     >
+      <span aria-hidden="true" className="h-px w-7 bg-brand" />
       {children}
     </p>
   );
@@ -71,11 +72,11 @@ export function SectionHeading({
   return (
     <div className={cn(center && "text-center", className)}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-[#111111] mb-4 leading-[1.1] tracking-tight">
+      <h2 className="font-heading text-[clamp(2rem,4.2vw,3.5rem)] font-bold text-ink mb-5 leading-[1.05] tracking-[-0.038em]">
         {heading}
       </h2>
       {subtext && (
-        <p className="text-[#707072] text-base lg:text-lg leading-relaxed max-w-2xl mx-auto">
+        <p className={cn("text-mute text-base lg:text-lg leading-relaxed max-w-2xl", center && "mx-auto")}>
           {subtext}
         </p>
       )}

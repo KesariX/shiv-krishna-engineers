@@ -68,17 +68,17 @@ export default function IndustriesPage() {
       />
 
       {/* Industry cards */}
-      <Section className="py-20 lg:py-28 border-b border-[#e5e5e5]">
+      <Section className="py-20 lg:py-28 border-b border-hairline-soft">
         <Container>
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-10">
             {industries.map((ind) => (
               <div
                 key={ind.id}
-                className="group bg-white border border-[#e5e5e5] rounded-[20px] overflow-hidden hover:border-[#111111] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white border border-hairline-soft rounded-[20px] overflow-hidden hover:border-hairline hover:shadow-lift hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Image */}
-                  <div className="relative h-60 sm:h-72 overflow-hidden bg-[#f5f5f5] border-b border-[#e5e5e5]">
+                  <div className="relative h-60 sm:h-72 overflow-hidden bg-soft-cloud border-b border-hairline-soft">
                     <Image
                       src={ind.image}
                       alt={ind.alt}
@@ -91,23 +91,23 @@ export default function IndustriesPage() {
 
                   {/* Content */}
                   <div className="p-7 lg:p-8">
-                    <h2 className="font-bold text-[#111111] text-2xl sm:text-3xl tracking-tight mb-3">
+                    <h2 className="font-bold text-ink text-2xl sm:text-3xl tracking-tight mb-3">
                       {ind.title}
                     </h2>
-                    <p className="text-[#707072] text-sm sm:text-base leading-relaxed mb-6 font-normal">
+                    <p className="text-mute text-sm sm:text-base leading-relaxed mb-6 font-normal">
                       {ind.description}
                     </p>
-                    <div className="h-px bg-[#e5e5e5] mb-6" />
-                    <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[#111111] font-bold mb-3.5">
+                    <div className="h-px bg-hairline-soft mb-6" />
+                    <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-ink font-bold mb-3.5">
                       Scope of Operations
                     </h3>
                     <ul className="space-y-3">
                       {(industryWork[ind.id] ?? []).map((item, j) => (
                         <li
                           key={j}
-                          className="flex gap-3 text-xs sm:text-sm text-[#39393b] items-start"
+                          className="flex gap-3 text-xs sm:text-sm text-charcoal items-start"
                         >
-                          <CheckCircle2 size={16} className="text-[#111111] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={16} className="text-ink shrink-0 mt-0.5" />
                           <span className="leading-snug">{item}</span>
                         </li>
                       ))}
@@ -118,7 +118,7 @@ export default function IndustriesPage() {
                 <div className="px-7 lg:px-8 pb-7 pt-2">
                   <Link
                     href={`/contact?industry=${encodeURIComponent(ind.title)}`}
-                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#111111] hover:underline group/link"
+                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink hover:underline group/link"
                   >
                     <span>Request Engineering Scope for {ind.title}</span>
                     <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
@@ -133,7 +133,7 @@ export default function IndustriesPage() {
       {/* Solar project highlight */}
       <Section alt className="py-20 lg:py-28">
         <Container>
-          <div className="bg-white border border-[#e5e5e5] rounded-[24px] p-8 lg:p-14">
+          <div className="bg-white border border-hairline-soft rounded-[24px] p-8 lg:p-14">
             <SectionHeading
               eyebrow="Flagship Collaboration"
               heading="Solar Power Project with Al Hayat Engineering."
@@ -141,7 +141,7 @@ export default function IndustriesPage() {
               className="mb-10"
             />
             <div className="grid lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-6 relative aspect-video rounded-[16px] overflow-hidden border border-[#e5e5e5] bg-[#f5f5f5]">
+              <div className="lg:col-span-6 relative aspect-video rounded-[16px] overflow-hidden border border-hairline-soft bg-soft-cloud">
                 <Image
                   src={images.industryPower}
                   alt="Solar power installation project"
@@ -151,7 +151,7 @@ export default function IndustriesPage() {
                 />
               </div>
               <div className="lg:col-span-6">
-                <p className="text-[#707072] text-base sm:text-lg leading-relaxed mb-6 font-normal">
+                <p className="text-mute text-base sm:text-lg leading-relaxed mb-6 font-normal">
                   Completed structural erection and specialized mounting installations for a large-scale solar power project in collaboration with Al Hayat Engineering. Executed with rigorous safety standards, tight tolerances, and punctual milestone handover.
                 </p>
                 <div className="grid sm:grid-cols-2 gap-4 pt-2">
@@ -161,10 +161,10 @@ export default function IndustriesPage() {
                     "Full coordination with electrical contractor teams",
                     "Statutory EHS adherence with zero injuries",
                   ].map((point, i) => (
-                    <div key={i} className="flex gap-2.5 items-start text-xs sm:text-sm text-[#111111] font-medium">
+                    <div key={i} className="flex gap-2.5 items-start text-xs sm:text-sm text-ink font-medium">
                       <Zap
                         size={15}
-                        className="text-[#111111] shrink-0 mt-0.5"
+                        className="text-ink shrink-0 mt-0.5"
                       />
                       <span>{point}</span>
                     </div>

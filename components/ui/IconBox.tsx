@@ -27,8 +27,8 @@ export default function IconBox({ icon: Icon, className, iconClassName, size = "
     <div 
       className={cn(
         "flex items-center justify-center shrink-0 rounded-full transition-colors duration-300",
-        "bg-[#f5f5f5] text-[#111111] border border-[#e5e5e5]",
-        "group-hover:bg-[#111111] group-hover:text-white group-hover:border-[#111111]",
+        "bg-soft-cloud text-ink border border-hairline-soft",
+        "group-hover:bg-ink group-hover:text-white group-hover:border-brand",
         containerSizes[size],
         className
       )}

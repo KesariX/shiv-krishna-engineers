@@ -29,7 +29,7 @@ export default function AboutHero() {
   return (
     <section className="relative w-full h-[70vh] min-h-[500px] flex flex-col justify-center overflow-hidden border-b border-black/[0.04]">
       {/* Background Image Layer */}
-      <div className="absolute inset-0 z-0 bg-[#F6F8F6]">
+      <div className="absolute inset-0 z-0 bg-bg">
         <Image
           src={images.aboutTeam}
           alt="Shiv Krishna Engineers Team"
@@ -45,7 +45,7 @@ export default function AboutHero() {
         />
         
         {/* Glow */}
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[800px] h-[800px] bg-[#4ADE80]/20 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[800px] h-[800px] bg-brand-bright/20 rounded-full blur-[140px] pointer-events-none" />
       </div>
 
       {/* Main Hero Content */}
@@ -62,14 +62,14 @@ export default function AboutHero() {
               <li>
                 <Link
                   href="/"
-                  className="text-[12px] font-bold text-[#4B5563] hover:text-[#0F3D2B] transition-colors uppercase tracking-[0.1em]"
+                  className="text-[13px] font-bold text-ash hover:text-forest transition-colors uppercase tracking-[0.1em]"
                 >
                   Home
                 </Link>
               </li>
               <li className="flex items-center gap-2">
                 <ChevronRight size={14} className="text-black/20" />
-                <span className="text-[12px] font-bold text-[#0F3D2B] uppercase tracking-[0.1em]">
+                <span className="text-[13px] font-bold text-forest uppercase tracking-[0.1em]">
                   About Us
                 </span>
               </li>
@@ -77,15 +77,15 @@ export default function AboutHero() {
           </motion.nav>
 
           <motion.div variants={itemVariants} className="flex items-center gap-4 mb-6">
-            <div className="w-8 h-[2px] bg-[#0F3D2B]" />
-            <span className="text-[#0F3D2B] text-[14px] uppercase tracking-[0.12em] font-semibold">
+            <div className="w-8 h-[2px] bg-forest" />
+            <span className="text-forest text-[14px] uppercase tracking-[0.12em] font-semibold">
               Corporate Profile
             </span>
           </motion.div>
           
           <motion.h1 
             variants={itemVariants}
-            className="font-bold text-[#06140E] leading-[1.05] mb-8"
+            className="font-bold text-deep leading-[1.05] mb-8"
             style={{ fontSize: "clamp(48px, 6vw, 80px)" }}
           >
             Built on experience.<br />
@@ -94,7 +94,7 @@ export default function AboutHero() {
           
           <motion.p 
             variants={itemVariants}
-            className="text-[#4B5563] text-[20px] md:text-[24px] leading-[1.6] max-w-[600px]"
+            className="text-ash text-[20px] md:text-[24px] leading-[1.6] max-w-[600px]"
           >
             An agile, qualified mechanical engineering team that understands plant realities from the inside out.
           </motion.p>

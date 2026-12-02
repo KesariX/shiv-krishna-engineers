@@ -1,43 +1,51 @@
 @import "tailwindcss";
 
-/* ─── Nike Design System Tokens (design-md/nike) ──────────── */
+/* ─── SKE Premium Design Tokens ───────────────────────────────
+   Warm stone neutrals + deep forest ink + emerald accent.
+   Change a value here and it cascades through every page.     */
 :root {
-  --ink: #111111;
+  /* Ink & neutrals */
+  --ink: #0b1310;
   --on-primary: #ffffff;
   --canvas: #ffffff;
-  --soft-cloud: #f5f5f5;
-  --charcoal: #39393b;
-  --ash: #4b4b4d;
-  --mute: #707072;
-  --stone: #9e9ea0;
-  --hairline: #cacacb;
-  --hairline-soft: #e5e5e5;
-  --sale: #d30005;
-  --sale-deep: #780700;
-  --success: #007d48;
-  --success-bright: #1eaa52;
-  --info: #1151ff;
-  --info-deep: #0034e3;
-  --accent-teal: #0a7281;
+  --soft-cloud: #f4f3ee;
+  --charcoal: #26302b;
+  --ash: #3a4540;
+  --mute: #59635e;
+  --stone: #8e9690;
+  --hairline: #d3d6cf;
+  --hairline-soft: #e6e7e1;
 
-  /* Aliases for backwards-compatibility */
-  --bg: #ffffff;
+  /* Brand */
+  --brand: #0e7a4b;
+  --brand-dark: #0a5c38;
+  --brand-bright: #74e0a2;
+  --brand-soft: #e7f3ec;
+  --forest: #0f3d2b;
+  --deep: #07120d;
+  --brass: #b8955a;
+
+  /* Status (kept for completeness) */
+  --sale: #c2410c;
+  --success: #0e7a4b;
+  --info: #1d4ed8;
+
+  /* Aliases used across pages */
+  --bg: #fbfaf7;
   --surface: #ffffff;
-  --surface-alt: #f5f5f5;
-  --line: #e5e5e5;
-  --line-subtle: #f0f0f0;
-  --brand: #111111;
-  --brand-dark: #111111;
-  --brand-hover: #000000;
-  --brand-soft: #f5f5f5;
-  --brand-glow: rgba(17, 17, 17, 0.08);
-  --accent: #111111;
-  --accent-soft: #f5f5f5;
-
-  --font-inter: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --surface-alt: var(--soft-cloud);
+  --line: var(--hairline-soft);
+  --line-subtle: #efefea;
+  --brand-hover: var(--brand-dark);
+  --brand-glow: rgba(14, 122, 75, 0.16);
+  --accent: var(--brand);
+  --accent-soft: var(--brand-soft);
+  --muted: var(--mute);
+  --muted-light: var(--stone);
 }
 
-@theme {
+@theme inline {
+  /* Colors → utilities like text-ink, bg-soft-cloud, border-hairline-soft */
   --color-ink: var(--ink);
   --color-on-primary: var(--on-primary);
   --color-canvas: var(--canvas);
@@ -48,101 +56,196 @@
   --color-stone: var(--stone);
   --color-hairline: var(--hairline);
   --color-hairline-soft: var(--hairline-soft);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-bright: var(--brand-bright);
+  --color-brand-soft: var(--brand-soft);
+  --color-forest: var(--forest);
+  --color-deep: var(--deep);
+  --color-brass: var(--brass);
   --color-sale: var(--sale);
   --color-success: var(--success);
   --color-info: var(--info);
-  --color-accent-teal: var(--accent-teal);
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-alt: var(--surface-alt);
   --color-line: var(--line);
   --color-line-subtle: var(--line-subtle);
-  --color-brand: var(--brand);
-  --color-brand-dark: var(--brand-dark);
   --color-brand-hover: var(--brand-hover);
-  --color-brand-soft: var(--brand-soft);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
 
-  --font-inter: var(--font-inter);
+  /* Typography — font variables come from next/font in app/layout.tsx */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-inter: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Type scale — one step roomier than Tailwind's defaults */
+  --text-xs: 0.8125rem;       /* 13px */
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;       /* 15px */
+  --text-sm--line-height: 1.6;
+  --text-base: 1.0625rem;     /* 17px */
+  --text-base--line-height: 1.7;
+  --text-lg: 1.1875rem;       /* 19px */
+  --text-lg--line-height: 1.65;
+  --text-xl: 1.375rem;        /* 22px */
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.75rem;        /* 28px */
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.125rem;       /* 34px */
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 2.75rem;        /* 44px */
+  --text-4xl--line-height: 1.08;
+  --text-5xl: 3.5rem;         /* 56px */
+  --text-5xl--line-height: 1.04;
+  --text-6xl: 4.25rem;        /* 68px */
+  --text-6xl--line-height: 1.02;
+
+  --tracking-tight: -0.03em;
+
+  /* Soft, layered elevation */
+  --shadow-soft: 0 1px 2px rgba(11, 19, 16, 0.04), 0 8px 24px -12px rgba(11, 19, 16, 0.10);
+  --shadow-lift: 0 1px 2px rgba(11, 19, 16, 0.04), 0 24px 48px -20px rgba(11, 19, 16, 0.22);
+  --shadow-glow: 0 10px 30px -10px rgba(116, 224, 162, 0.55);
 }
 
 /* ─── Base Styles ────────────────────────────────────────── */
-*, *::before, *::after {
-  box-sizing: border-box;
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  h1, h2 {
+    letter-spacing: -0.038em;
+    font-weight: 750;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Editorial serif accent: <em class="accent-serif">Uptime.</em> */
+.accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
-body {
-  background-color: var(--canvas);
-  color: var(--ink);
-  font-family: var(--font-inter);
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-inter);
-  color: var(--ink);
+/* Tabular figures for stats & counters */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ─── Subtle Textures ────────────────────────────────────── */
 .blueprint-texture {
   background-image:
-    linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 19, 16, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 19, 16, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .dot-texture {
-  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.06) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(circle, rgba(11, 19, 16, 0.07) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
 }
 
-/* ─── Nike Design System Card & Chrome Utilities ─────────── */
+/* Fine film grain for dark hero surfaces */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ─── Card & Chrome Utilities ────────────────────────────── */
 .card-ske, .card-nike {
-  background-color: #ffffff;
-  border: 1px solid #e5e5e5;
-  border-radius: 20px;
-  box-shadow: none;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card-ske:hover, .card-nike:hover {
-  border-color: #111111;
-  transform: translateY(-2px);
+  border-color: var(--hairline);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
 }
 
 .card-soft {
-  background-color: #f5f5f5;
+  background-color: var(--soft-cloud);
   border: 1px solid transparent;
-  border-radius: 20px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  border-radius: 22px;
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card-soft:hover {
-  border-color: #cacacb;
-  background-color: #ffffff;
+  border-color: var(--hairline-soft);
+  background-color: var(--canvas);
+  box-shadow: var(--shadow-lift);
 }
 
 .badge-promo {
   display: inline-flex;
   align-items: center;
-  background-color: #ffffff;
-  color: #111111;
-  border: 1px solid #e5e5e5;
+  gap: 8px;
+  background-color: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline-soft);
   border-radius: 9999px;
-  padding: 4px 12px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.badge-promo::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--brand);
+}
+
+/* Smooth card transitions: let hover shadows animate everywhere */
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow;
 }
 
 /* ─── Marquee Animation ─────────────────────────────────── */
@@ -171,19 +274,19 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ─── Custom Clean Scrollbar ────────────────────────────── */
+/* ─── Scrollbar ─────────────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5ce;
+  background: var(--hairline);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted-light);
+  background: var(--stone);
 }
 
 /* ─── Focus States ──────────────────────────────────────── */

@@ -33,14 +33,16 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-[88px] flex items-center ${
-          scrolled ? "bg-black/90 backdrop-blur-md" : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 flex items-center ${
+          scrolled
+            ? "h-[72px] bg-deep/80 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)]"
+            : "h-[92px] bg-gradient-to-b from-deep/50 to-transparent"
         }`}
       >
         <div className="w-full max-w-[1600px] mx-auto px-6 lg:px-12 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center" onClick={handleLinkClick}>
-            <span className="font-bold text-xl text-white tracking-tight">SKE</span>
+          <Link href="/" className="group flex items-center gap-3" onClick={handleLinkClick} aria-label="Shiv Krishna Engineers — home">
+            <BrandMark />
           </Link>
 
           {/* Desktop Nav */}
@@ -60,7 +62,7 @@ export default function Navbar() {
                   isActive={isActive}
                   showPill={showPill}
                   onMouseEnter={() => setHoveredLink(link.href)}
-                  className="text-white text-[15px]"
+                  className="text-white/90 hover:text-white text-[15px] tracking-[-0.005em]"
                 />
               );
             })}
@@ -71,6 +73,7 @@ export default function Navbar() {
             <Button
               href="/contact"
               size="sm"
+              variant="accent"
               className="hidden md:inline-flex"
             >
               Request a Quote
@@ -103,24 +106,29 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm bg-zinc-900 shadow-2xl flex flex-col lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm bg-deep shadow-2xl flex flex-col lg:hidden"
             >
-              <div className="flex items-center justify-between px-6 h-[88px] border-b border-white/10">
-                <span className="font-bold text-xl text-white tracking-tight">SKE</span>
-                <button onClick={() => setIsOpen(false)} className="p-2 text-white">
+              <div className="flex items-center justify-between px-6 h-[80px] border-b border-white/10">
+                <BrandMark />
+                <button onClick={() => setIsOpen(false)} className="p-2 text-white" aria-label="Close menu">
                   <X size={24} />
                 </button>
               </div>
 
               <nav className="flex-1 overflow-y-auto px-6 py-8">
-                <ul className="space-y-6">
-                  {navLinks.map((link) => (
+                <ul className="divide-y divide-white/10">
+                  {navLinks.map((link, i) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
                         onClick={handleLinkClick}
-                        className="text-white text-lg font-medium"
+                        className={`flex items-baseline gap-4 py-4 text-[26px] font-semibold tracking-[-0.03em] transition-colors ${
+                          pathname === link.href ? "text-brand-bright" : "text-white hover:text-brand-bright"
+                        }`}
                       >
+                        <span className="font-mono text-[12px] font-medium text-white/40 tracking-[0.1em]">
+                          0{i + 1}
+                        </span>
                         {link.label}
                       </Link>
                     </li>
@@ -132,6 +140,7 @@ export default function Navbar() {
                 <Button
                   href="/contact"
                   onClick={handleLinkClick}
+                  variant="accent"
                   className="w-full"
                 >
                   Request a Quote
@@ -142,5 +151,20 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function BrandMark() {
+  return (
+    <span className="flex items-center gap-3">
+      <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ring-1 ring-inset ring-white/20 backdrop-blur-sm transition-colors duration-500 group-hover:bg-brand-bright/20">
+        <span className="font-heading text-[15px] font-extrabold tracking-[-0.04em] text-white">SK</span>
+        <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand-bright" />
+      </span>
+      <span className="flex flex-col leading-none">
+        <span className="font-heading text-[17px] font-bold tracking-[-0.025em] text-white">Shiv Krishna</span>
+        <span className="mt-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.24em] text-white/55">Engineers</span>
+      </span>
+    </span>
   );
 }

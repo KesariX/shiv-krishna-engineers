@@ -43,7 +43,7 @@ export default function ServicesPage() {
 
       {/* Service blocks — alternating layout */}
       {services.map((svc, i) => (
-        <Section key={svc.id} id={svc.id} alt={i % 2 === 1} className="py-20 lg:py-28 border-b border-[#e5e5e5]">
+        <Section key={svc.id} id={svc.id} alt={i % 2 === 1} className="py-20 lg:py-28 border-b border-hairline-soft">
           <Container>
             <div
               className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center"
@@ -54,7 +54,7 @@ export default function ServicesPage() {
                   i % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
-                <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden border border-[#e5e5e5] bg-[#f5f5f5] group">
+                <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden border border-hairline-soft bg-soft-cloud group">
                   <Image
                     src={localServiceImages[i % localServiceImages.length]}
                     alt={`${svc.title} — Shiv Krishna Engineers Bharuch`}
@@ -64,7 +64,7 @@ export default function ServicesPage() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#e5e5e5] text-[11px] font-mono font-bold text-[#111111] uppercase tracking-wider">
+                  <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-hairline-soft text-[12px] font-mono font-bold text-ink uppercase tracking-wider">
                     Service 0{i + 1}
                   </div>
                 </div>
@@ -72,16 +72,16 @@ export default function ServicesPage() {
 
               {/* Content */}
               <div className={`lg:col-span-6 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] mb-4 leading-[1.1] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink mb-4 leading-[1.1] tracking-tight">
                   {svc.title}
                 </h2>
-                <p className="text-[#707072] text-base lg:text-lg leading-relaxed mb-6 font-normal">
+                <p className="text-mute text-base lg:text-lg leading-relaxed mb-6 font-normal">
                   {svc.description}
                 </p>
                 <ul className="space-y-3 mb-8">
                   {svc.bullets.map((bullet, bi) => (
-                    <li key={bi} className="flex gap-3 items-start text-sm text-[#39393b]">
-                      <CheckCircle2 size={18} className="text-[#111111] shrink-0 mt-0.5" />
+                    <li key={bi} className="flex gap-3 items-start text-sm text-charcoal">
+                      <CheckCircle2 size={18} className="text-ink shrink-0 mt-0.5" />
                       <span className="leading-snug">{bullet}</span>
                     </li>
                   ))}
@@ -100,15 +100,15 @@ export default function ServicesPage() {
       {/* Fourth Division Spotlight */}
       <Section className="py-20 lg:py-28">
         <Container>
-          <div className="relative rounded-[24px] overflow-hidden bg-white border border-[#e5e5e5] p-8 sm:p-12 lg:p-14">
+          <div className="relative rounded-[24px] overflow-hidden bg-white border border-hairline-soft p-8 sm:p-12 lg:p-14">
             <div className="max-w-3xl">
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#707072] font-bold mb-3 block">
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-mute font-bold mb-3 block">
                 Specialised Fourth Division
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] mb-4 leading-[1.1] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink mb-4 leading-[1.1] tracking-tight">
                 Painting, Insulation &amp; Roof Sheeting
               </h2>
-              <p className="text-[#707072] text-base lg:text-lg leading-relaxed mb-8">
+              <p className="text-mute text-base lg:text-lg leading-relaxed mb-8">
                 Our dedicated fourth division handles industrial painting, thermal
                 insulation, cladding and roof sheeting for plants, structures and
                 equipment — using proper surface preparation, appropriate coatings
@@ -121,8 +121,8 @@ export default function ServicesPage() {
                   "Aluminum & GI jacketing/cladding for insulated systems",
                   "Heavy-duty roof sheeting and corrugated structural roofing",
                 ].map((point, i) => (
-                  <div key={i} className="flex gap-2.5 items-start text-sm text-[#39393b]">
-                    <CheckCircle2 size={16} className="text-[#111111] shrink-0 mt-0.5" />
+                  <div key={i} className="flex gap-2.5 items-start text-sm text-charcoal">
+                    <CheckCircle2 size={16} className="text-ink shrink-0 mt-0.5" />
                     <span>{point}</span>
                   </div>
                 ))}

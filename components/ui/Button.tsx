@@ -8,7 +8,7 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 
 interface ButtonProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href?: string;
-  variant?: "primary" | "secondary" | "white";
+  variant?: "primary" | "secondary" | "white" | "accent" | "glass";
   size?: "sm" | "default" | "lg";
   magnetic?: boolean;
   className?: string;
@@ -71,8 +71,8 @@ export default function Button({
   const content = (
     <>
       <span className={cn(
-        "relative flex items-center justify-center gap-2 z-10 font-semibold tracking-wide",
-        size === "sm" ? "text-[13px]" : "text-[15px]"
+        "relative flex items-center justify-center gap-2.5 z-10 font-semibold tracking-[-0.005em]",
+        size === "sm" ? "text-[14px]" : "text-[15.5px]"
       )}>
         {/* Roll text effect with color inheritance */}
         <span className="relative block overflow-hidden pb-1 -mb-1">
@@ -93,11 +93,18 @@ export default function Button({
   );
 
   const baseClasses = cn(
-    "group relative inline-flex items-center justify-center rounded-full outline-none transition-all duration-200 active:scale-[0.98] select-none",
-    variant === "primary" && "bg-[#111111] text-white hover:bg-black border border-transparent shadow-sm",
-    variant === "secondary" && "bg-[#f5f5f5] text-[#111111] hover:bg-[#e5e5e5] border border-[#e5e5e5]",
-    variant === "white" && "bg-white text-[#111111] hover:bg-[#f5f5f5] border border-[#e5e5e5] shadow-xs",
-    size === "sm" ? "h-10 px-5" : size === "lg" ? "h-14 px-9 text-[16px]" : "h-12 px-7",
+    "group relative inline-flex items-center justify-center rounded-full outline-none transition-[background-color,border-color,box-shadow,color] duration-300 active:scale-[0.98] select-none",
+    variant === "primary" &&
+      "bg-ink text-white border border-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_24px_-12px_rgba(11,19,16,0.6)] hover:bg-forest hover:border-forest",
+    variant === "secondary" &&
+      "bg-white text-ink border border-hairline hover:border-ink shadow-soft",
+    variant === "white" &&
+      "bg-white text-ink border border-white/80 hover:bg-soft-cloud shadow-soft",
+    variant === "accent" &&
+      "bg-brand-bright text-deep border border-brand-bright hover:bg-white hover:border-white shadow-glow",
+    variant === "glass" &&
+      "bg-white/10 text-white border border-white/25 backdrop-blur-md hover:bg-white/20 hover:border-white/40",
+    size === "sm" ? "h-10 px-5" : size === "lg" ? "h-14 px-9 text-[16px]" : "h-[52px] px-7",
     className
   );
 

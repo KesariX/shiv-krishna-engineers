@@ -15,10 +15,10 @@ export default function Card({ className, children, variant = "canvas" }: CardPr
   return (
     <div 
       className={cn(
-        "group relative rounded-[20px] transition-all duration-300 ease-out overflow-hidden",
+        "group relative rounded-[22px] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden",
         variant === "canvas" 
-          ? "bg-white border border-[#e5e5e5] hover:border-[#111111]" 
-          : "bg-[#f5f5f5] border border-transparent hover:border-[#cacacb] hover:bg-white",
+          ? "bg-white border border-hairline-soft shadow-soft hover:border-hairline hover:shadow-lift hover:-translate-y-1" 
+          : "bg-soft-cloud border border-transparent hover:border-hairline hover:bg-white",
         className
       )}
     >
@@ -45,12 +45,12 @@ export function ImageCard({
   return (
     <div 
       className={cn(
-        "group relative bg-white border border-[#e5e5e5] rounded-[20px] overflow-hidden transition-all duration-300 ease-out",
-        "hover:border-[#111111]",
+        "group relative bg-white border border-hairline-soft rounded-[22px] overflow-hidden shadow-soft transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "hover:border-hairline hover:shadow-lift hover:-translate-y-1",
         className
       )}
     >
-      <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-[#f5f5f5] overflow-hidden">
+      <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-soft-cloud overflow-hidden">
         <Image 
           src={imageSrc} 
           alt={imageAlt} 
@@ -64,13 +64,13 @@ export function ImageCard({
         
         {/* Nike Badge Promo (Top-Left Pill) */}
         {badge && (
-          <div className="absolute top-4 left-4 z-10 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#e5e5e5] text-[#111111] text-[11px] font-semibold tracking-wider uppercase">
+          <div className="absolute top-4 left-4 z-10 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-hairline-soft text-ink text-[12px] font-semibold tracking-wider uppercase">
             {badge}
           </div>
         )}
 
         {/* Nike On-Image Action Pill (Bottom-Right) */}
-        <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#111111] text-xs font-semibold shadow-sm transition-all duration-300 group-hover:bg-[#111111] group-hover:text-white">
+        <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-ink text-xs font-semibold shadow-sm transition-all duration-300 group-hover:bg-ink group-hover:text-brand-bright">
           <span>{actionText}</span>
           <ArrowUpRight weight="bold" size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>

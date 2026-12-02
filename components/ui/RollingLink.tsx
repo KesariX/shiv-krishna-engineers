@@ -39,7 +39,7 @@ export default function RollingLink({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className={cn(
-        "group relative flex items-center justify-center px-[18px] py-[10px] rounded-full transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80] focus-visible:ring-offset-2 focus-visible:bg-white/12",
+        "group relative flex items-center justify-center px-[18px] py-[10px] rounded-full transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2 focus-visible:bg-white/12",
         className
       )}
     >
@@ -57,7 +57,7 @@ export default function RollingLink({
 
       {/* Active Dot */}
       {isActive && (
-        <span className="absolute left-[10px] w-[6px] h-[6px] rounded-full bg-[#4ADE80]" />
+        <span className="absolute left-[10px] w-[6px] h-[6px] rounded-full bg-brand-bright" />
       )}
 
       {/* Text Roll Container */}

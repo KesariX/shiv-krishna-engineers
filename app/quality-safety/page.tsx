@@ -61,21 +61,21 @@ export default function QualitySafetyPage() {
       </Section>
 
       {/* Two-column policies */}
-      <Section alt className="py-20 lg:py-28 border-b border-[#e5e5e5]">
+      <Section alt className="py-20 lg:py-28 border-b border-hairline-soft">
         <Container>
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-10">
             {/* Quality Policy */}
-            <div className="bg-white border border-[#e5e5e5] rounded-[24px] p-8 lg:p-10 hover:border-[#111111] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div className="bg-white border border-hairline-soft rounded-[24px] p-8 lg:p-10 hover:border-hairline hover:shadow-lift hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-4 mb-8 pb-5 border-b border-[#e5e5e5]">
-                  <div className="w-12 h-12 rounded-full bg-[#f5f5f5] border border-[#e5e5e5] flex items-center justify-center text-[#111111]">
+                <div className="flex items-center gap-4 mb-8 pb-5 border-b border-hairline-soft">
+                  <div className="w-12 h-12 rounded-full bg-soft-cloud border border-hairline-soft flex items-center justify-center text-ink">
                     <CheckCircle2 size={22} />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#707072] font-bold block mb-1">
+                    <span className="text-[12px] font-mono uppercase tracking-[0.16em] text-mute font-bold block mb-1">
                       Quality Management System
                     </span>
-                    <h2 className="font-bold text-[#111111] text-2xl tracking-tight">
+                    <h2 className="font-bold text-ink text-2xl tracking-tight">
                       Quality Policy
                     </h2>
                   </div>
@@ -84,10 +84,10 @@ export default function QualitySafetyPage() {
                 <ul className="space-y-4 mb-8">
                   {qualityPoints.map((point, i) => (
                     <li key={i} className="flex gap-3.5 items-start">
-                      <span className="w-5 h-5 rounded-full bg-[#f5f5f5] border border-[#e5e5e5] flex items-center justify-center shrink-0 mt-0.5">
-                        <Check size={12} className="text-[#111111] stroke-[2.5]" />
+                      <span className="w-5 h-5 rounded-full bg-soft-cloud border border-hairline-soft flex items-center justify-center shrink-0 mt-0.5">
+                        <Check size={12} className="text-ink stroke-[2.5]" />
                       </span>
-                      <span className="text-sm sm:text-[15px] text-[#39393b] leading-relaxed">
+                      <span className="text-sm sm:text-[15px] text-charcoal leading-relaxed">
                         {point}
                       </span>
                     </li>
@@ -95,25 +95,25 @@ export default function QualitySafetyPage() {
                 </ul>
               </div>
 
-              <div className="p-5 bg-[#f5f5f5] rounded-[16px] border border-[#e5e5e5]">
-                <p className="text-xs sm:text-sm text-[#111111] font-medium leading-relaxed italic">
+              <div className="p-5 bg-soft-cloud rounded-[16px] border border-hairline-soft">
+                <p className="text-xs sm:text-sm text-ink font-medium leading-relaxed italic">
                   &ldquo;By implementing these policies, we commit to carrying out our business in the most professional manner.&rdquo;
                 </p>
               </div>
             </div>
 
             {/* Safety (EHS) Policy */}
-            <div className="bg-white border border-[#e5e5e5] rounded-[24px] p-8 lg:p-10 hover:border-[#111111] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div className="bg-white border border-hairline-soft rounded-[24px] p-8 lg:p-10 hover:border-hairline hover:shadow-lift hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-4 mb-8 pb-5 border-b border-[#e5e5e5]">
-                  <div className="w-12 h-12 rounded-full bg-[#f5f5f5] border border-[#e5e5e5] flex items-center justify-center text-[#111111]">
+                <div className="flex items-center gap-4 mb-8 pb-5 border-b border-hairline-soft">
+                  <div className="w-12 h-12 rounded-full bg-soft-cloud border border-hairline-soft flex items-center justify-center text-ink">
                     <ShieldCheck size={22} />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#707072] font-bold block mb-1">
+                    <span className="text-[12px] font-mono uppercase tracking-[0.16em] text-mute font-bold block mb-1">
                       Environment, Health &amp; Safety
                     </span>
-                    <h2 className="font-bold text-[#111111] text-2xl tracking-tight">
+                    <h2 className="font-bold text-ink text-2xl tracking-tight">
                       Safety (EHS) Policy
                     </h2>
                   </div>
@@ -126,20 +126,20 @@ export default function QualitySafetyPage() {
                       <li key={i} className="flex gap-3.5 items-start">
                         <span
                           className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 border ${
-                            isZeroDeviation ? "bg-[#111111] border-[#111111] text-white" : "bg-[#f5f5f5] border-[#e5e5e5] text-[#111111]"
+                            isZeroDeviation ? "bg-ink border-ink text-white" : "bg-soft-cloud border-hairline-soft text-ink"
                           }`}
                         >
                           {isZeroDeviation ? (
                             <AlertTriangle size={11} className="text-white" />
                           ) : (
-                            <Check size={12} className="text-[#111111] stroke-[2.5]" />
+                            <Check size={12} className="text-ink stroke-[2.5]" />
                           )}
                         </span>
                         <span
                           className={`text-sm sm:text-[15px] leading-relaxed ${
                             isZeroDeviation
-                              ? "text-[#111111] font-bold text-[15px]"
-                              : "text-[#39393b]"
+                              ? "text-ink font-bold text-[15px]"
+                              : "text-charcoal"
                           }`}
                         >
                           {point}
@@ -150,9 +150,9 @@ export default function QualitySafetyPage() {
                 </ul>
               </div>
 
-              <div className="p-5 bg-[#f5f5f5] rounded-[16px] border border-[#e5e5e5]">
-                <p className="text-xs sm:text-sm text-[#111111] font-medium leading-relaxed">
-                  <strong className="text-[#111111] font-bold">Mandatory Clause:</strong> Every supervisor is empowered with stop-work authority whenever an unsafe condition is identified.
+              <div className="p-5 bg-soft-cloud rounded-[16px] border border-hairline-soft">
+                <p className="text-xs sm:text-sm text-ink font-medium leading-relaxed">
+                  <strong className="text-ink font-bold">Mandatory Clause:</strong> Every supervisor is empowered with stop-work authority whenever an unsafe condition is identified.
                 </p>
               </div>
             </div>
@@ -164,38 +164,38 @@ export default function QualitySafetyPage() {
       <Section className="py-20 lg:py-28">
         <Container>
           <div className="grid sm:grid-cols-3 gap-6 lg:gap-8">
-            <div className="p-8 bg-white border border-[#e5e5e5] rounded-[20px] hover:border-[#111111] hover:-translate-y-1 transition-all duration-300">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#111111] font-bold bg-[#f5f5f5] border border-[#e5e5e5] px-3.5 py-1.5 rounded-full inline-block mb-4">
+            <div className="p-8 bg-white border border-hairline-soft rounded-[20px] hover:border-hairline hover:shadow-lift hover:-translate-y-1 transition-all duration-300">
+              <span className="font-mono text-xs uppercase tracking-wider text-ink font-bold bg-soft-cloud border border-hairline-soft px-3.5 py-1.5 rounded-full inline-block mb-4">
                 Pillar 01
               </span>
-              <h3 className="font-bold text-xl text-[#111111] mb-3 tracking-tight">
+              <h3 className="font-bold text-xl text-ink mb-3 tracking-tight">
                 ZERO DEVIATION PLAN
               </h3>
-              <p className="text-sm text-[#707072] leading-relaxed">
+              <p className="text-sm text-mute leading-relaxed">
                 Mandatory protocol for all high-risk activities including working at height, confined space entry, heavy crane lifts, and critical plant piping tie-ins.
               </p>
             </div>
 
-            <div className="p-8 bg-white border border-[#e5e5e5] rounded-[20px] hover:border-[#111111] hover:-translate-y-1 transition-all duration-300">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#111111] font-bold bg-[#f5f5f5] border border-[#e5e5e5] px-3.5 py-1.5 rounded-full inline-block mb-4">
+            <div className="p-8 bg-white border border-hairline-soft rounded-[20px] hover:border-hairline hover:shadow-lift hover:-translate-y-1 transition-all duration-300">
+              <span className="font-mono text-xs uppercase tracking-wider text-ink font-bold bg-soft-cloud border border-hairline-soft px-3.5 py-1.5 rounded-full inline-block mb-4">
                 Pillar 02
               </span>
-              <h3 className="font-bold text-xl text-[#111111] mb-3 tracking-tight">
+              <h3 className="font-bold text-xl text-ink mb-3 tracking-tight">
                 100% PPE Enforcement
               </h3>
-              <p className="text-sm text-[#707072] leading-relaxed">
+              <p className="text-sm text-mute leading-relaxed">
                 Personal protective equipment (helmets, safety shoes, safety harness, face shields, and leather welding gloves) issued and strictly inspected on every site.
               </p>
             </div>
 
-            <div className="p-8 bg-white border border-[#e5e5e5] rounded-[20px] hover:border-[#111111] hover:-translate-y-1 transition-all duration-300">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#111111] font-bold bg-[#f5f5f5] border border-[#e5e5e5] px-3.5 py-1.5 rounded-full inline-block mb-4">
+            <div className="p-8 bg-white border border-hairline-soft rounded-[20px] hover:border-hairline hover:shadow-lift hover:-translate-y-1 transition-all duration-300">
+              <span className="font-mono text-xs uppercase tracking-wider text-ink font-bold bg-soft-cloud border border-hairline-soft px-3.5 py-1.5 rounded-full inline-block mb-4">
                 Pillar 03
               </span>
-              <h3 className="font-bold text-xl text-[#111111] mb-3 tracking-tight">
+              <h3 className="font-bold text-xl text-ink mb-3 tracking-tight">
                 Statutory Compliance
               </h3>
-              <p className="text-sm text-[#707072] leading-relaxed">
+              <p className="text-sm text-mute leading-relaxed">
                 Complete compliance with all Indian boiler regulations, factory safety codes, labour enactments, and site-specific client safety charters.
               </p>
             </div>

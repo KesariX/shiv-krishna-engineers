@@ -64,7 +64,7 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6 relative">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#e5e5e5] bg-[#f5f5f5]">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-hairline-soft bg-soft-cloud">
                 <Image
                   src={images.welding1}
                   alt="Industrial engineers working on mechanical systems"
@@ -75,15 +75,15 @@ export default function AboutPage() {
                 />
               </div>
 
-              <div className="absolute -bottom-5 -right-3 sm:right-6 bg-white border border-[#e5e5e5] rounded-full px-5 py-3.5 shadow-sm flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-full bg-[#f5f5f5] text-[#111111] flex items-center justify-center shrink-0">
+              <div className="absolute -bottom-5 -right-3 sm:right-6 bg-white border border-hairline-soft rounded-full px-5 py-3.5 shadow-sm flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-full bg-soft-cloud text-ink flex items-center justify-center shrink-0">
                   <ShieldCheck size={20} />
                 </div>
                 <div>
-                  <p className="font-heading font-bold text-xs uppercase tracking-wider text-[#111111]">
+                  <p className="font-heading font-bold text-xs uppercase tracking-wider text-ink">
                     Quality &amp; Safety First
                   </p>
-                  <p className="text-[11px] font-mono text-[#707072] uppercase tracking-wider">
+                  <p className="text-[12px] font-mono text-mute uppercase tracking-wider">
                     Statutory Codes Compliant
                   </p>
                 </div>
@@ -128,16 +128,16 @@ export default function AboutPage() {
             ].map((div, i) => (
               <div
                 key={i}
-                className="flex gap-5 p-7 sm:p-8 bg-white border border-[#e5e5e5] hover:border-[#111111] rounded-2xl transition-colors duration-200"
+                className="flex gap-5 p-7 sm:p-8 bg-white border border-hairline-soft hover:border-hairline hover:shadow-lift rounded-2xl transition-colors duration-200"
               >
-                <div className="w-10 h-10 rounded-full bg-[#f5f5f5] text-[#111111] flex items-center justify-center font-mono font-bold text-xs shrink-0 border border-[#e5e5e5]">
+                <div className="w-10 h-10 rounded-full bg-soft-cloud text-ink flex items-center justify-center font-mono font-bold text-xs shrink-0 border border-hairline-soft">
                   {div.num}
                 </div>
                 <div>
-                  <h3 className="font-heading font-bold text-[#111111] text-lg mb-2">
+                  <h3 className="font-heading font-bold text-ink text-lg mb-2">
                     {div.title}
                   </h3>
-                  <p className="text-sm text-[#707072] leading-relaxed">
+                  <p className="text-sm text-mute leading-relaxed">
                     {div.desc}
                   </p>
                 </div>
@@ -150,12 +150,12 @@ export default function AboutPage() {
       {/* Vision Statement */}
       <Section>
         <Container>
-          <div className="max-w-4xl mx-auto bg-[#f5f5f5] border border-[#e5e5e5] rounded-2xl p-8 lg:p-14 relative overflow-hidden">
+          <div className="max-w-4xl mx-auto bg-soft-cloud border border-hairline-soft rounded-2xl p-8 lg:p-14 relative overflow-hidden">
             <span className="badge-promo mb-4 inline-block">STRATEGIC VISION</span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-[#111111] mb-6 leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-ink mb-6 leading-tight">
               To attain leadership in mechanical, electrical and instrumentation services.
             </h2>
-            <blockquote className="border-l-2 border-[#111111] pl-6 py-3 text-[#111111]/80 text-base lg:text-lg leading-relaxed italic bg-white rounded-r-xl">
+            <blockquote className="border-l-2 border-ink pl-6 py-3 text-ink/80 text-base lg:text-lg leading-relaxed italic bg-white rounded-r-xl">
               &ldquo;To attain leadership in Mechanical, Electrical and
               Instrumentation services by providing excellence in service to
               our esteemed customers. We aim to exceed customer expectations
@@ -178,20 +178,20 @@ export default function AboutPage() {
             className="mb-12"
           />
           <div className="max-w-md mx-auto">
-            <div className="bg-white border border-[#e5e5e5] hover:border-[#111111] rounded-2xl p-8 text-center transition-colors duration-200">
-              <div className="w-20 h-20 rounded-full bg-[#111111] text-white flex items-center justify-center mx-auto mb-5">
+            <div className="bg-white border border-hairline-soft hover:border-hairline hover:shadow-lift rounded-2xl p-8 text-center transition-colors duration-200">
+              <div className="w-20 h-20 rounded-full bg-ink text-white flex items-center justify-center mx-auto mb-5">
                 <span className="font-heading font-bold text-2xl tracking-wider">
                   KB
                 </span>
               </div>
-              <h3 className="font-heading font-bold text-[#111111] text-xl mb-2">
+              <h3 className="font-heading font-bold text-ink text-xl mb-2">
                 {siteConfig.proprietor}
               </h3>
               <span className="badge-promo mb-4 inline-block">
                 Proprietor &amp; Chief Engineer
               </span>
-              <div className="h-px w-16 bg-[#e5e5e5] mx-auto mb-5" />
-              <p className="text-sm text-[#707072] leading-relaxed">
+              <div className="h-px w-16 bg-hairline-soft mx-auto mb-5" />
+              <p className="text-sm text-mute leading-relaxed">
                 Bachelor of Mechanical Engineering (B.E.) with 6+ years of specialized plant engineering experience across heavy chemical, pharmaceutical manufacturing, petrochemical, and power generation installations.
               </p>
             </div>
@@ -200,19 +200,19 @@ export default function AboutPage() {
       </Section>
 
       {/* Organisation Chart */}
-      <Section className="bg-[#f5f5f5] py-24 lg:py-32 border-t border-[#e5e5e5] overflow-hidden">
+      <Section className="bg-soft-cloud py-24 lg:py-32 border-t border-hairline-soft overflow-hidden">
         <Container>
           <div className="max-w-7xl mx-auto">
             {/* Header Area */}
-            <div className="flex flex-col lg:flex-row justify-between items-start gap-12 mb-20 border-b border-[#e5e5e5] pb-14">
+            <div className="flex flex-col lg:flex-row justify-between items-start gap-12 mb-20 border-b border-hairline-soft pb-14">
               <div className="max-w-3xl">
                 <span className="badge-promo mb-4 inline-block">PROJECT GOVERNANCE</span>
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-[#111111] leading-[1.05] tracking-tight">
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-ink leading-[1.05] tracking-tight">
                   Structured for flawless <br className="hidden lg:block"/> site execution.
                 </h2>
               </div>
               <div className="lg:max-w-sm pt-4">
-                <p className="text-[#707072] text-base sm:text-lg leading-relaxed">
+                <p className="text-mute text-base sm:text-lg leading-relaxed">
                   A transparent chain of command ensuring rigorous safety enforcement, continuous QC surveillance, and timely milestone completion.
                 </p>
               </div>
@@ -223,21 +223,21 @@ export default function AboutPage() {
                
                {/* Tier 1 */}
                <div className="relative group">
-                 <div className="text-[120px] leading-none font-heading font-bold text-[#e5e5e5] group-hover:text-[#cacacb] transition-colors duration-500 absolute -top-10 -left-6 -z-10 select-none">
+                 <div className="text-[120px] leading-none font-heading font-bold text-hairline-soft group-hover:text-hairline transition-colors duration-500 absolute -top-10 -left-6 -z-10 select-none">
                    1
                  </div>
-                 <div className="pt-10 border-t-2 border-[#e5e5e5] group-hover:border-[#111111] transition-colors duration-300 relative z-10">
-                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#707072] font-semibold mb-3">
+                 <div className="pt-10 border-t-2 border-hairline-soft group-hover:border-brand transition-colors duration-300 relative z-10">
+                   <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-mute font-semibold mb-3">
                      Tier 1 &mdash; Project Direction
                    </p>
-                   <h3 className="text-xl font-heading font-bold text-[#111111] mb-6 pr-4">
+                   <h3 className="text-xl font-heading font-bold text-ink mb-6 pr-4">
                      Senior Engineering Management
                    </h3>
                    <ul className="space-y-3.5">
                      {["Resident Engineer (Project Manager)"].map((role, idx) => (
-                       <li key={idx} className="text-[#707072] text-sm flex items-start gap-3">
-                         <span className="w-1.5 h-1.5 rounded-full bg-[#111111] mt-1.5 shrink-0" />
-                         <span className="leading-snug text-[#111111]">{role}</span>
+                       <li key={idx} className="text-mute text-sm flex items-start gap-3">
+                         <span className="w-1.5 h-1.5 rounded-full bg-ink mt-1.5 shrink-0" />
+                         <span className="leading-snug text-ink">{role}</span>
                        </li>
                      ))}
                    </ul>
@@ -246,21 +246,21 @@ export default function AboutPage() {
 
                {/* Tier 2 */}
                <div className="relative group lg:mt-20">
-                 <div className="text-[120px] leading-none font-heading font-bold text-[#e5e5e5] group-hover:text-[#cacacb] transition-colors duration-500 absolute -top-10 -left-6 -z-10 select-none">
+                 <div className="text-[120px] leading-none font-heading font-bold text-hairline-soft group-hover:text-hairline transition-colors duration-500 absolute -top-10 -left-6 -z-10 select-none">
                    2
                  </div>
-                 <div className="pt-10 border-t-2 border-[#e5e5e5] group-hover:border-[#111111] transition-colors duration-300 relative z-10">
-                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#707072] font-semibold mb-3">
+                 <div className="pt-10 border-t-2 border-hairline-soft group-hover:border-brand transition-colors duration-300 relative z-10">
+                   <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-mute font-semibold mb-3">
                      Tier 2 &mdash; QA/QC & EHS
                    </p>
-                   <h3 className="text-xl font-heading font-bold text-[#111111] mb-6 pr-4">
+                   <h3 className="text-xl font-heading font-bold text-ink mb-6 pr-4">
                      Quality, Safety & Tech
                    </h3>
                    <ul className="space-y-3.5">
                      {["Q/C Officers", "Safety Officers", "Site Co-ordinators", "Execution Engineers", "Draughtsmen"].map((role, idx) => (
-                       <li key={idx} className="text-[#707072] text-sm flex items-start gap-3">
-                         <span className="w-1.5 h-1.5 rounded-full bg-[#111111] mt-1.5 shrink-0" />
-                         <span className="leading-snug text-[#111111]">{role}</span>
+                       <li key={idx} className="text-mute text-sm flex items-start gap-3">
+                         <span className="w-1.5 h-1.5 rounded-full bg-ink mt-1.5 shrink-0" />
+                         <span className="leading-snug text-ink">{role}</span>
                        </li>
                      ))}
                    </ul>
@@ -269,21 +269,21 @@ export default function AboutPage() {
                
                {/* Tier 3 */}
                <div className="relative group">
-                 <div className="text-[120px] leading-none font-heading font-bold text-[#e5e5e5] group-hover:text-[#cacacb] transition-colors duration-500 absolute -top-10 -left-6 -z-10 select-none">
+                 <div className="text-[120px] leading-none font-heading font-bold text-hairline-soft group-hover:text-hairline transition-colors duration-500 absolute -top-10 -left-6 -z-10 select-none">
                    3
                  </div>
-                 <div className="pt-10 border-t-2 border-[#e5e5e5] group-hover:border-[#111111] transition-colors duration-300 relative z-10">
-                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#707072] font-semibold mb-3">
+                 <div className="pt-10 border-t-2 border-hairline-soft group-hover:border-brand transition-colors duration-300 relative z-10">
+                   <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-mute font-semibold mb-3">
                      Tier 3 &mdash; Field Supervision
                    </p>
-                   <h3 className="text-xl font-heading font-bold text-[#111111] mb-6 pr-4">
+                   <h3 className="text-xl font-heading font-bold text-ink mb-6 pr-4">
                      Site Execution & Supervisory
                    </h3>
                    <ul className="space-y-3.5">
                      {["Store In-charge", "Site Engineers", "Site In-charge", "Site Supervisors", "Erection / Weld Foreman"].map((role, idx) => (
-                       <li key={idx} className="text-[#707072] text-sm flex items-start gap-3">
-                         <span className="w-1.5 h-1.5 rounded-full bg-[#111111] mt-1.5 shrink-0" />
-                         <span className="leading-snug text-[#111111]">{role}</span>
+                       <li key={idx} className="text-mute text-sm flex items-start gap-3">
+                         <span className="w-1.5 h-1.5 rounded-full bg-ink mt-1.5 shrink-0" />
+                         <span className="leading-snug text-ink">{role}</span>
                        </li>
                      ))}
                    </ul>
@@ -292,21 +292,21 @@ export default function AboutPage() {
 
                {/* Tier 4 */}
                <div className="relative group lg:mt-20">
-                 <div className="text-[120px] leading-none font-heading font-bold text-[#e5e5e5] group-hover:text-[#cacacb] transition-colors duration-500 absolute -top-10 -left-6 -z-10 select-none">
+                 <div className="text-[120px] leading-none font-heading font-bold text-hairline-soft group-hover:text-hairline transition-colors duration-500 absolute -top-10 -left-6 -z-10 select-none">
                    4
                  </div>
-                 <div className="pt-10 border-t-2 border-[#e5e5e5] group-hover:border-[#111111] transition-colors duration-300 relative z-10">
-                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#707072] font-semibold mb-3">
+                 <div className="pt-10 border-t-2 border-hairline-soft group-hover:border-brand transition-colors duration-300 relative z-10">
+                   <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-mute font-semibold mb-3">
                      Tier 4 &mdash; Certified Craftsmen
                    </p>
-                   <h3 className="text-xl font-heading font-bold text-[#111111] mb-6 pr-4">
+                   <h3 className="text-xl font-heading font-bold text-ink mb-6 pr-4">
                      Skilled Field Workforce
                    </h3>
                    <ul className="space-y-3.5">
                      {["Certified Welders", "Fitters & Fabricators", "Riggers & Crane Operators", "Gas Cutters", "Support Labor"].map((role, idx) => (
-                       <li key={idx} className="text-[#707072] text-sm flex items-start gap-3">
-                         <span className="w-1.5 h-1.5 rounded-full bg-[#111111] mt-1.5 shrink-0" />
-                         <span className="leading-snug text-[#111111]">{role}</span>
+                       <li key={idx} className="text-mute text-sm flex items-start gap-3">
+                         <span className="w-1.5 h-1.5 rounded-full bg-ink mt-1.5 shrink-0" />
+                         <span className="leading-snug text-ink">{role}</span>
                        </li>
                      ))}
                    </ul>
@@ -331,15 +331,15 @@ export default function AboutPage() {
             {whyChooseUs.map((item, i) => (
               <div
                 key={i}
-                className="text-center p-7 sm:p-8 bg-white border border-[#e5e5e5] hover:border-[#111111] rounded-2xl transition-colors duration-200"
+                className="text-center p-7 sm:p-8 bg-white border border-hairline-soft hover:border-hairline hover:shadow-lift rounded-2xl transition-colors duration-200"
               >
-                <div className="w-12 h-12 rounded-full bg-[#f5f5f5] border border-[#e5e5e5] flex items-center justify-center text-[#111111] mx-auto mb-5">
+                <div className="w-12 h-12 rounded-full bg-soft-cloud border border-hairline-soft flex items-center justify-center text-ink mx-auto mb-5">
                   {iconMap[item.icon]}
                 </div>
-                <h3 className="font-heading font-bold text-[#111111] text-base mb-2">
+                <h3 className="font-heading font-bold text-ink text-base mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#707072] leading-relaxed">
+                <p className="text-xs sm:text-sm text-mute leading-relaxed">
                   {item.description}
                 </p>
               </div>
